@@ -27,6 +27,7 @@ class HabitWidgetProvider : AppWidgetProvider() {
             val launch = Intent(context, MainActivity::class.java)
             val pending = PendingIntent.getActivity(context, 0, launch, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             views.setOnClickPendingIntent(R.id.widget_root, pending)
+            val rowIds = intArrayOf(R.id.widget_habit_1, R.id.widget_habit_2, R.id.widget_habit_3, R.id.widget_habit_4)
             val raw = context.getSharedPreferences("ritm_widget", Context.MODE_PRIVATE).getString("data", null)
             try {
                 if (raw.isNullOrBlank()) throw IllegalStateException("No data")
@@ -37,7 +38,6 @@ class HabitWidgetProvider : AppWidgetProvider() {
                 val todayChecks = checks?.optJSONObject(today)
                 val count = habits?.length() ?: 0
                 var done = 0
-                val rowIds = intArrayOf(R.id.widget_habit_1, R.id.widget_habit_2, R.id.widget_habit_3, R.id.widget_habit_4)
                 for (i in 0 until count) {
                     val h = habits!!.optJSONObject(i) ?: continue
                     if (todayChecks?.optBoolean(h.optString("id"), false) == true) done++
